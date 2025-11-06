@@ -83,6 +83,8 @@ Calculate ROI for all three platform strategies with detailed breakdown.
 - `industry` (string): Industry type (general/financial/healthcare/startup)
 - `techDebt` (string): Technical debt level (low/medium/high/very-high)
 - `timeHorizon` (number): Analysis period in years (1-5, default: 3)
+- `timeHorizon` (number): Analysis period in years (1-5, default: 3)
+- `lang` (string): Optional language code for localized output. Supported values: `en` (English), `zh` (中文). Default: `en`
 
 ### 2. `compare_platform_strategies`
 Get a comprehensive comparison with recommendations.
@@ -91,6 +93,8 @@ Same parameters as above, returns formatted analysis with:
 - Current situation metrics
 - Strategy rankings by ROI
 - Detailed recommendations based on your configuration
+
+Note: The comparison tool also accepts an optional `lang` parameter (values `en` or `zh`) to localize feature names and narrative in the returned analysis.
 
 ### 3. `get_current_situation_analysis`
 Analyze current productivity and identify opportunities.

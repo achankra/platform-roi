@@ -8,6 +8,9 @@ import {
   Tool,
 } from "@modelcontextprotocol/sdk/types.js";
 
+import fs from 'fs';
+import path from 'path';
+
 // Types matching your ROI calculator
 interface Config {
   teamSize: number;
@@ -54,7 +57,7 @@ const stacks: Record<string, StackConfig> = {
     maintenanceFTE: 0.75,
     aiMultiplier: 1.0,
     aiSavings: 0,
-    features: []
+    features: ['feature.open_source.none']
   },
   'ai-hybrid': {
     name: 'AI-Enhanced Hybrid',
@@ -65,11 +68,11 @@ const stacks: Record<string, StackConfig> = {
     aiMultiplier: 1.5,
     aiSavings: 0.25,
     features: [
-      'AI Code Generation & Review',
-      'Intelligent Ticket Routing',
-      'Predictive Monitoring',
-      'Automated Documentation',
-      'Smart Resource Optimization'
+      'feature.ai_code_generation',
+      'feature.intelligent_ticket_routing',
+      'feature.predictive_monitoring',
+      'feature.automated_documentation',
+      'feature.smart_resource_optimization'
     ]
   },
   'ai-native': {
@@ -81,15 +84,50 @@ const stacks: Record<string, StackConfig> = {
     aiMultiplier: 1.75,
     aiSavings: 0.4,
     features: [
-      'Autonomous Incident Response',
-      'Self-Optimizing Infrastructure',
-      'Natural Language Operations',
-      'Predictive Scaling & Cost Control',
-      'AI-Driven Security & Compliance',
-      'Intelligent Developer Onboarding'
+      'feature.autonomous_incident_response',
+      'feature.self_optimizing_infrastructure',
+      'feature.natural_language_operations',
+      'feature.predictive_scaling',
+      'feature.ai_driven_security',
+      'feature.intelligent_onboarding'
     ]
   }
 };
+
+// --- translations loader (attempt to read shared i18n/translations.json) ---
+let sharedTranslations: Record<string, Record<string, string | string[]>> = {};
+function loadSharedTranslations() {
+  const candidates = [
+    path.resolve(process.cwd(), '../i18n/translations.json'), // when running from mcp-server/
+    path.resolve(process.cwd(), '../../i18n/translations.json'),
+    path.resolve(process.cwd(), '../i18n/translations.json')
+  ];
+  for (const p of candidates) {
+    try {
+      if (fs.existsSync(p)) {
+        const raw = fs.readFileSync(p, 'utf8');
+        const json = JSON.parse(raw);
+        sharedTranslations = json;
+        break;
+      }
+    } catch (e) {
+      // ignore
+    }
+  }
+}
+loadSharedTranslations();
+
+function localizeFeature(key: string, lang = 'en') {
+  try {
+    const langBlock = (sharedTranslations && sharedTranslations[lang]) || {};
+    const v = langBlock[key];
+    if (typeof v === 'string') return v;
+    // if not in shared JSON, fallback to the raw key
+    return key;
+  } catch (e) {
+    return key;
+  }
+}
 
 // Multipliers from your model.js
 const multipliers = {
@@ -233,7 +271,8 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
               description: "Level of legacy technical debt",
               default: "medium"
             },
-            timeHorizon: { type: "number", description: "Time horizon for ROI analysis in years", minimum: 1, maximum: 5, default: 3 }
+            timeHorizon: { type: "number", description: "Time horizon for ROI analysis in years", minimum: 1, maximum: 5, default: 3 },
+            lang: { type: 'string', enum: ['en','zh'], default: 'en' }
           },
           required: []
         }
@@ -278,7 +317,6 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 // Handle tool calls
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
   const { name, arguments: args } = request.params;
-
   try {
     switch (name) {
       case "calculate_platform_roi": {
@@ -294,6 +332,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           timeHorizon: (args?.timeHorizon as number) || 3
         };
 
+        const lang = (args?.lang as string) || 'en';
         const results = Object.keys(stacks).map(stackKey => ({
           strategy: stackKey,
           ...calculateROI(stackKey, config)
@@ -315,7 +354,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
                   annualCosts: formatCurrency(result.annualCosts),
                   netValue: formatCurrency(result.netValue),
                   timeToValue: `${result.timeToValue} months`,
-                  features: result.stack.features
+                  features: result.stack.features.map(f => localizeFeature(f, lang))
                 }))
               }, null, 2)
             }
@@ -336,6 +375,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
           timeHorizon: (args?.timeHorizon as number) || 3
         };
 
+        const lang = (args?.lang as string) || 'en';
         const results = Object.keys(stacks)
           .map(key => ({ key, ...calculateROI(key, config) }))
           .sort((a, b) => b.roi - a.roi);
@@ -365,7 +405,7 @@ ${results.map((result, index) => `
 - **Annual Benefits**: ${formatCurrency(result.annualBenefits)}
 - **Net Value**: ${formatCurrency(result.netValue)}
 - **Time to Value**: ${result.timeToValue} months
-${result.stack.features.length > 0 ? `- **AI Features**: ${result.stack.features.join(', ')}` : ''}
+${result.stack.features.length > 0 ? `- **AI Features**: ${result.stack.features.map(f => localizeFeature(f, lang)).join(', ')}` : ''}
 `).join('')}
 
 ## Recommendation
