@@ -1,10 +1,13 @@
+        // Header/footer fetching left as-is (header.html may not exist in this workspace)
         fetch('header.html')
             .then(response => response.text())
-            .then(data => document.getElementById('header-placeholder').innerHTML = data);
+            .then(data => document.getElementById('header-placeholder').innerHTML = data)
+            .catch(() => {});
 
         fetch('footer.html')
             .then(response => response.text())
-            .then(data => document.getElementById('footer-placeholder').innerHTML = data);
+            .then(data => document.getElementById('footer-placeholder').innerHTML = data)
+            .catch(() => {});
 
         function toggleMenu() {
             const nav = document.querySelector("nav");
@@ -23,7 +26,7 @@
                 maintenanceFTE: 0.75,
                 aiMultiplier: 1.0,
                 aiSavings: 0,
-                features: []
+                features: ['feature.open_source.none'],
             },
             'ai-hybrid': {
                 name: 'AI-Enhanced Hybrid',
@@ -34,12 +37,12 @@
                 aiMultiplier: 1.5,
                 aiSavings: 0.25,
                 features: [
-                    'AI Code Generation & Review',
-                    'Intelligent Ticket Routing',
-                    'Predictive Monitoring',
-                    'Automated Documentation',
-                    'Smart Resource Optimization'
-                ]
+                    'feature.ai_code_generation',
+                    'feature.intelligent_ticket_routing',
+                    'feature.predictive_monitoring',
+                    'feature.automated_documentation',
+                    'feature.smart_resource_optimization'
+                ],
             },
             'ai-native': {
                 name: 'AI-Native Platform',
@@ -50,13 +53,13 @@
                 aiMultiplier: 1.75,
                 aiSavings: 0.4,
                 features: [
-                    'Autonomous Incident Response',
-                    'Self-Optimizing Infrastructure',
-                    'Natural Language Operations',
-                    'Predictive Scaling & Cost Control',
-                    'AI-Driven Security & Compliance',
-                    'Intelligent Developer Onboarding'
-                ]
+                    'feature.autonomous_incident_response',
+                    'feature.self_optimizing_infrastructure',
+                    'feature.natural_language_operations',
+                    'feature.predictive_scaling',
+                    'feature.ai_driven_security',
+                    'feature.intelligent_onboarding'
+                ],
             }
         };
 
@@ -162,75 +165,77 @@
             const results = Object.keys(stacks)
                 .map(key => ({ key, ...calculateROI(key) }))
                 .sort((a, b) => b.roi - a.roi);
-            
+
             // Current situation
             const loadedSalary = config.avgSalary * 1.3;
             const totalEngCost = config.teamSize * loadedSalary;
             const toilLoss = (config.toilHours / 40) * totalEngCost;
             const currentProductivity = totalEngCost * multipliers.currentAI[config.currentAI];
             const aiOpportunity = Math.round(((1.75 - multipliers.currentAI[config.currentAI]) / multipliers.currentAI[config.currentAI]) * 100);
-            
+
+            const t = window.t || ((k, v) => k);
+
             document.getElementById('currentSituation').innerHTML = `
                 <div class="metric-card loss">
                     <div class="value">${formatCurrency(toilLoss)}</div>
-                    <div class="label">Annual Productivity Loss</div>
+                    <div class="label">${t('metric.annualProductivityLoss')}</div>
                 </div>
                 <div class="metric-card current">
                     <div class="value">${formatCurrency(currentProductivity)}</div>
-                    <div class="label">Current Productivity</div>
+                    <div class="label">${t('metric.currentProductivity')}</div>
                 </div>
                 <div class="metric-card gain">
                     <div class="value">+${aiOpportunity}%</div>
-                    <div class="label">AI Opportunity</div>
+                    <div class="label">${t('metric.aiOpportunity')}</div>
                 </div>
                 <div class="metric-card opportunity">
                     <div class="value">${Math.round((toilLoss / totalEngCost) * 100)}%</div>
-                    <div class="label">Efficiency Gap</div>
+                    <div class="label">${t('metric.efficiencyGap')}</div>
                 </div>
             `;
-            
+
             // Stack results
             document.getElementById('stackResults').innerHTML = results.map((result, index) => `
                 <div class="stack-card rank-${index + 1}">
                     <div class="stack-header">
                         <div class="stack-title">
-                            <h3>${result.stack.name}</h3>
-                            <p>${result.stack.description}</p>
+                            <h3>${t(`stack.${result.key}.name`)}</h3>
+                            <p>${t(`stack.${result.key}.description`)}</p>
                         </div>
                         <div class="stack-roi">
                             <div class="value">${result.roi > 0 ? '+' : ''}${Math.round(result.roi)}%</div>
-                            <div class="label">${config.timeHorizon}-Year ROI</div>
+                            <div class="label">${t('label.timeHorizonYears', { n: config.timeHorizon })}</div>
                         </div>
                     </div>
                     
                     <div class="stack-metrics">
                         <div class="stack-metric">
                             <div class="value">${formatCurrency(result.implementationCost)}</div>
-                            <div class="label">Implementation</div>
+                            <div class="label">${t('stack.metrics.implementation')}</div>
                         </div>
                         <div class="stack-metric">
                             <div class="value">${formatCurrency(result.annualBenefits)}</div>
-                            <div class="label">Annual Benefits</div>
+                            <div class="label">${t('stack.metrics.annualBenefits')}</div>
                         </div>
                         <div class="stack-metric">
                             <div class="value">${formatCurrency(result.annualCosts)}</div>
-                            <div class="label">Annual Costs</div>
+                            <div class="label">${t('stack.metrics.annualCosts')}</div>
                         </div>
                         <div class="stack-metric">
                             <div class="value">${result.timeToValue} mo</div>
-                            <div class="label">Time to Value</div>
+                            <div class="label">${t('stack.metrics.timeToValue')}</div>
                         </div>
                         <div class="stack-metric">
                             <div class="value">${formatCurrency(result.netValue)}</div>
-                            <div class="label">Net Value</div>
+                            <div class="label">${t('stack.metrics.netValue')}</div>
                         </div>
                     </div>
                     
                     ${result.stack.features.length > 0 ? `
                     <div class="ai-features">
-                        <h4>AI-Enhanced Capabilities</h4>
+                        <h4>${t('ai.features.title')}</h4>
                         <div class="features-grid">
-                            ${result.stack.features.map(feature => `<div class="feature">${feature}</div>`).join('')}
+                        ${result.stack.features.map(featureKey => `<div class="feature">${t(featureKey)}</div>`).join('')}
                         </div>
                     </div>
                     ` : ''}
@@ -261,6 +266,24 @@
         // Initialize
         document.addEventListener('DOMContentLoaded', () => {
             setupEventListeners();
+            // Apply initial translations (if i18n loaded)
+            if (window.i18n && typeof window.i18n.applyTranslations === 'function') {
+                window.i18n.applyTranslations();
+            }
+            // Wire language selector
+            const langSel = document.getElementById('langSelect');
+            if (langSel) {
+                langSel.addEventListener('change', (e) => {
+                    const v = (e.target).value;
+                    if (window.i18n && typeof window.i18n.setLanguage === 'function') {
+                        window.i18n.setLanguage(v);
+                    }
+                });
+                // set select to current language
+                if (window.i18n && window.i18n.currentLang) {
+                    langSel.value = window.i18n.currentLang;
+                }
+            }
             updateResults();
         });
 

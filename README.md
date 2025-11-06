@@ -14,12 +14,22 @@ Want to run this on your Claude? Try our new [Platform ROI MCP server](https://g
 
 ```text
 .
-├── model.html       # Main entry point – ROI calculator UI
-├── css/model.css        # Styling for the calculator
-├── js/model.js         # Core logic: ROI calculations & dynamic updates
-├── js/charts.js        # Chart rendering using Chart.js (lazy-loaded)
-├── header.html      # Placeholder for site header (loaded dynamically)
-├── footer.html      # Placeholder for site footer (loaded dynamically)
+├── model.html                    # Main entry point – ROI calculator UI
+├── css/model.css                 # Styling for the calculator
+├── js/
+│   ├── model.js                  # Core logic: ROI calculations & dynamic updates (i18n-aware)
+│   ├── charts.js                 # Chart rendering using Chart.js (lazy-loaded)
+│   └── i18n.js                   # Lightweight client-side i18n (en/zh) and loader
+├── i18n/
+│   └── translations.json         # Shared translation keys (features) for frontend & MCP server
+├── header.html                   # Placeholder for site header (loaded dynamically)
+├── footer.html                   # Placeholder for site footer (loaded dynamically)
+└── mcp-server/
+  ├── package.json
+  ├── README.md
+  ├── tsconfig.json
+  └── src/
+    └── index.ts              # MCP server exposing ROI tools (supports lang parameter)
 ```
 
 ---

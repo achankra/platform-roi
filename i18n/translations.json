@@ -1,0 +1,66 @@
+{
+  "en": {
+    "stack.open-source.features": [
+      "feature.open_source.none"
+    ],
+    "stack.ai-hybrid.features": [
+      "feature.ai_code_generation",
+      "feature.intelligent_ticket_routing",
+      "feature.predictive_monitoring",
+      "feature.automated_documentation",
+      "feature.smart_resource_optimization"
+    ],
+    "stack.ai-native.features": [
+      "feature.autonomous_incident_response",
+      "feature.self_optimizing_infrastructure",
+      "feature.natural_language_operations",
+      "feature.predictive_scaling",
+      "feature.ai_driven_security",
+      "feature.intelligent_onboarding"
+    ],
+    "feature.open_source.none": "(No AI features)",
+    "feature.ai_code_generation": "AI Code Generation & Review",
+    "feature.intelligent_ticket_routing": "Intelligent Ticket Routing",
+    "feature.predictive_monitoring": "Predictive Monitoring",
+    "feature.automated_documentation": "Automated Documentation",
+    "feature.smart_resource_optimization": "Smart Resource Optimization",
+    "feature.autonomous_incident_response": "Autonomous Incident Response",
+    "feature.self_optimizing_infrastructure": "Self-Optimizing Infrastructure",
+    "feature.natural_language_operations": "Natural Language Operations",
+    "feature.predictive_scaling": "Predictive Scaling & Cost Control",
+    "feature.ai_driven_security": "AI-Driven Security & Compliance",
+    "feature.intelligent_onboarding": "Intelligent Developer Onboarding"
+  },
+  "zh": {
+    "stack.open-source.features": [
+      "feature.open_source.none"
+    ],
+    "stack.ai-hybrid.features": [
+      "feature.ai_code_generation",
+      "feature.intelligent_ticket_routing",
+      "feature.predictive_monitoring",
+      "feature.automated_documentation",
+      "feature.smart_resource_optimization"
+    ],
+    "stack.ai-native.features": [
+      "feature.autonomous_incident_response",
+      "feature.self_optimizing_infrastructure",
+      "feature.natural_language_operations",
+      "feature.predictive_scaling",
+      "feature.ai_driven_security",
+      "feature.intelligent_onboarding"
+    ],
+    "feature.open_source.none": "（无 AI 功能）",
+    "feature.ai_code_generation": "AI 代码生成与审查",
+    "feature.intelligent_ticket_routing": "智能工单路由",
+    "feature.predictive_monitoring": "预测性监控",
+    "feature.automated_documentation": "自动化文档生成",
+    "feature.smart_resource_optimization": "智能资源优化",
+    "feature.autonomous_incident_response": "自治式事件响应",
+    "feature.self_optimizing_infrastructure": "自优化基础设施",
+    "feature.natural_language_operations": "自然语言运维",
+    "feature.predictive_scaling": "预测性弹性伸缩与成本控制",
+    "feature.ai_driven_security": "AI 驱动的安全与合规",
+    "feature.intelligent_onboarding": "智能开发者入职"
+  }
+}

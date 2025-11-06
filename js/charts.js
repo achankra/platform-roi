@@ -65,6 +65,8 @@
                 const ctx2 = document.getElementById('investmentsReturnsChart').getContext('2d');
                 const ctx3 = document.getElementById('netValueChart').getContext('2d');
 
+                const t = window.t || ((k,v)=>k);
+
                 roiOverTimeChart = new Chart(ctx1, {
                     type: 'line',
                     data: { labels: [], datasets: [] },
@@ -73,7 +75,7 @@
                         maintainAspectRatio: false,
                         interaction: { mode: 'index', intersect: false },
                         plugins: { legend: { position: 'bottom' } },
-                        scales: { y: { title: { display: true, text: 'ROI % (Cumulative)' } } }
+                        scales: { y: { title: { display: true, text: t('chart.roiTitle') } } }
                     }
                 });
                 investmentsReturnsChart = new Chart(ctx2, {
@@ -84,7 +86,7 @@
                         maintainAspectRatio: false,
                         plugins: { legend: { position: 'bottom' } },
                         scales: {
-                            y: { title: { display: true, text: 'USD (Cumulative)' },
+                            y: { title: { display: true, text: t('chart.investmentsTitle') },
                                  ticks: { callback: (v) => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(v) } }
                         }
                     }
@@ -99,7 +101,7 @@
                         plugins: { legend: { position: 'bottom' } },
                         elements: { line: { fill: true } },
                         scales: {
-                            y: { title: { display: true, text: 'Net Value (Cumulative USD)' },
+                            y: { title: { display: true, text: t('chart.netValueTitle') },
                                  ticks: { callback: (v) => new Intl.NumberFormat('en-US', { notation: 'compact', maximumFractionDigits: 1 }).format(v) } }
                         }
                     }
@@ -119,25 +121,25 @@
 
             roiOverTimeChart.data.labels = labels;
             roiOverTimeChart.data.datasets = [
-                { label: 'Open Source Foundation', data: os.yearly.cumROI.map(x=>Math.round(x)), borderColor: 'rgba(0,123,255,1)', backgroundColor: 'rgba(0,123,255,0.15)', tension: 0.25 },
-                { label: 'AI-Enhanced Hybrid', data: hy.yearly.cumROI.map(x=>Math.round(x)), borderColor: 'rgba(102,102,102,1)', backgroundColor: 'rgba(102,102,102,0.15)', tension: 0.25 },
-                { label: 'AI-Native Platform', data: na.yearly.cumROI.map(x=>Math.round(x)), borderColor: 'rgba(40,167,69,1)', backgroundColor: 'rgba(40,167,69,0.15)', tension: 0.25 }
+                { label: window.t('stack.open-source.name'), data: os.yearly.cumROI.map(x=>Math.round(x)), borderColor: 'rgba(0,123,255,1)', backgroundColor: 'rgba(0,123,255,0.15)', tension: 0.25 },
+                { label: window.t('stack.ai-hybrid.name'), data: hy.yearly.cumROI.map(x=>Math.round(x)), borderColor: 'rgba(102,102,102,1)', backgroundColor: 'rgba(102,102,102,0.15)', tension: 0.25 },
+                { label: window.t('stack.ai-native.name'), data: na.yearly.cumROI.map(x=>Math.round(x)), borderColor: 'rgba(40,167,69,1)', backgroundColor: 'rgba(40,167,69,0.15)', tension: 0.25 }
             ];
             roiOverTimeChart.update();
 
-            const stacksLabels = ['Open Source', 'AI-Enhanced Hybrid', 'AI-Native'];
+            const stacksLabels = [window.t('stack.open-source.name'), window.t('stack.ai-hybrid.name'), window.t('stack.ai-native.name')];
             investmentsReturnsChart.data.labels = stacksLabels;
             investmentsReturnsChart.data.datasets = [
-                { label: 'Total Investment', data: [os.yearly.cumCosts.at(-1), hy.yearly.cumCosts.at(-1), na.yearly.cumCosts.at(-1)], backgroundColor: 'rgba(108,117,125,0.25)', borderColor: 'rgba(108,117,125,0.6)', borderWidth: 1 },
-                { label: 'Total Returns', data: [os.yearly.cumBenefits.at(-1), hy.yearly.cumBenefits.at(-1), na.yearly.cumBenefits.at(-1)], backgroundColor: 'rgba(40,167,69,0.25)', borderColor: 'rgba(40,167,69,0.6)', borderWidth: 1 }
+                { label: window.t('chart.dataset.totalInvestment'), data: [os.yearly.cumCosts.at(-1), hy.yearly.cumCosts.at(-1), na.yearly.cumCosts.at(-1)], backgroundColor: 'rgba(108,117,125,0.25)', borderColor: 'rgba(108,117,125,0.6)', borderWidth: 1 },
+                { label: window.t('chart.dataset.totalReturns'), data: [os.yearly.cumBenefits.at(-1), hy.yearly.cumBenefits.at(-1), na.yearly.cumBenefits.at(-1)], backgroundColor: 'rgba(40,167,69,0.25)', borderColor: 'rgba(40,167,69,0.6)', borderWidth: 1 }
             ];
             investmentsReturnsChart.update();
 
             netValueChart.data.labels = labels;
             netValueChart.data.datasets = [
-                { label: 'Open Source Foundation', data: os.yearly.cumNet, borderColor: 'rgba(0,123,255,1)', backgroundColor: 'rgba(0,123,255,0.10)', tension: 0.25, fill: true },
-                { label: 'AI-Enhanced Hybrid', data: hy.yearly.cumNet, borderColor: 'rgba(102,102,102,1)', backgroundColor: 'rgba(102,102,102,0.10)', tension: 0.25, fill: true },
-                { label: 'AI-Native Platform', data: na.yearly.cumNet, borderColor: 'rgba(40,167,69,1)', backgroundColor: 'rgba(40,167,69,0.10)', tension: 0.25, fill: true }
+                { label: window.t('stack.open-source.name'), data: os.yearly.cumNet, borderColor: 'rgba(0,123,255,1)', backgroundColor: 'rgba(0,123,255,0.10)', tension: 0.25, fill: true },
+                { label: window.t('stack.ai-hybrid.name'), data: hy.yearly.cumNet, borderColor: 'rgba(102,102,102,1)', backgroundColor: 'rgba(102,102,102,0.10)', tension: 0.25, fill: true },
+                { label: window.t('stack.ai-native.name'), data: na.yearly.cumNet, borderColor: 'rgba(40,167,69,1)', backgroundColor: 'rgba(40,167,69,0.10)', tension: 0.25, fill: true }
             ];
             netValueChart.update();
 
